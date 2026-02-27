@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: autopilot-db
+    environment:
+      POSTGRES_DB: autopilot
+      POSTGRES_USER: autopilot
+      POSTGRES_PASSWORD: autopilot123
+    ports:
+      - "5434:5432"
+    volumes:
+      - autopilot_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autopilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  autopilot_data:

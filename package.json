@@ -1,0 +1,13 @@
+{
+  "name": "autopilot",
+  "version": "1.0.0",
+  "description": "AutoPilot — Visual Workflow Automation Engine",
+  "private": true,
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install"
+  },
+  "author": "Jérémy Vidocin",
+  "license": "MIT"
+}
