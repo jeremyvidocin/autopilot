@@ -85,7 +85,6 @@ export default function WorkflowEditorPage() {
 
   return (
     <div className="h-full flex flex-col">
-      {/* Top bar */}
       <div className="bg-slate-900 border-b border-slate-700 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -126,7 +125,6 @@ export default function WorkflowEditorPage() {
         </div>
       </div>
 
-      {/* Settings panel */}
       {showSettings && (
         <div className="bg-slate-900/50 border-b border-slate-700 px-4 py-3 flex items-center gap-4">
           <input
@@ -148,7 +146,6 @@ export default function WorkflowEditorPage() {
         </div>
       )}
 
-      {/* Editor */}
       <div className="flex-1">
         <ReactFlowProvider>
           <WorkflowEditor workflow={workflow} onSave={handleSave} />

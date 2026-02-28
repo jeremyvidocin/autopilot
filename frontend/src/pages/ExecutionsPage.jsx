@@ -41,7 +41,7 @@ export default function ExecutionsPage() {
   }
 
   return (
-    <div className="p-6">
+    <div className="p-6 animate-in">
       <h1 className="text-2xl font-bold text-white mb-6">Exécutions</h1>
 
       {executions.length === 0 ? (

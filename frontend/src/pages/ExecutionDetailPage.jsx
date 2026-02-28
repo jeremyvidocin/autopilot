@@ -49,7 +49,7 @@ export default function ExecutionDetailPage() {
   const StatusIcon = status.icon;
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
+    <div className="p-6 max-w-4xl mx-auto animate-in">
       <button
         onClick={() => navigate('/executions')}
         className="flex items-center gap-2 text-slate-400 hover:text-white mb-6 transition-colors"

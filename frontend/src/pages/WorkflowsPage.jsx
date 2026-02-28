@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Plus, Play, Pause, Trash2, Zap, Globe, Clock } from 'lucide-react';
 import { workflowApi } from '../api/workflow.api';
@@ -33,7 +33,7 @@ export default function WorkflowsPage() {
       const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
       await workflowApi.update(id, { status: newStatus });
       setWorkflows((wfs) => wfs.map((w) => (w.id === id ? { ...w, status: newStatus } : w)));
-      toast.success(newStatus === 'active' ? 'Workflow activé' : 'Workflow désactivé');
+      toast.success(newStatus === 'active' ? 'Workflow activÃ©' : 'Workflow dÃ©sactivÃ©');
     } catch {
       toast.error('Erreur');
     }
@@ -44,7 +44,7 @@ export default function WorkflowsPage() {
     try {
       await workflowApi.delete(id);
       setWorkflows((wfs) => wfs.filter((w) => w.id !== id));
-      toast.success('Workflow supprimé');
+      toast.success('Workflow supprimÃ©');
     } catch {
       toast.error('Erreur');
     }
@@ -53,10 +53,10 @@ export default function WorkflowsPage() {
   const executeWorkflow = async (id) => {
     try {
       const { data } = await workflowApi.execute(id);
-      toast.success('Exécution lancée !');
+      toast.success('ExÃ©cution lancÃ©e !');
       navigate(`/executions/${data.execution.id}`);
     } catch {
-      toast.error("Erreur d'exécution");
+      toast.error("Erreur d'exÃ©cution");
     }
   };
 
@@ -89,7 +89,7 @@ export default function WorkflowsPage() {
         <div className="text-center py-20">
           <Zap size={48} className="text-slate-600 mx-auto mb-4" />
           <p className="text-slate-400 text-lg">Aucun workflow</p>
-          <p className="text-slate-500 text-sm mt-1">Créez votre premier workflow d'automatisation</p>
+          <p className="text-slate-500 text-sm mt-1">CrÃ©ez votre premier workflow d'automatisation</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -139,25 +139,25 @@ export default function WorkflowsPage() {
                     <span className="text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded">
                       {wf.trigger_type}
                     </span>
-                    <span className="text-xs text-slate-500">{(wf.nodes || []).length} nœuds</span>
+                    <span className="text-xs text-slate-500">{(wf.nodes || []).length} nÅ“uds</span>
                   </div>
                 </div>
                 <div className="border-t border-slate-700 px-4 py-3 flex items-center justify-between">
                   <span className="text-xs text-slate-500">
-                    {formatDistanceToNow(new Date(wf.updated_at), { addSuffix: true, locale: fr })}
+                    {formatDistanceToNow(new Date(wf.updatedAt), { addSuffix: true, locale: fr })}
                   </span>
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => executeWorkflow(wf.id)}
                       className="p-1.5 text-slate-400 hover:text-emerald-400 hover:bg-emerald-400/10 rounded transition-colors"
-                      title="Exécuter"
+                      title="ExÃ©cuter"
                     >
                       <Play size={14} />
                     </button>
                     <button
                       onClick={() => toggleStatus(wf.id, wf.status)}
                       className="p-1.5 text-slate-400 hover:text-amber-400 hover:bg-amber-400/10 rounded transition-colors"
-                      title={wf.status === 'active' ? 'Désactiver' : 'Activer'}
+                      title={wf.status === 'active' ? 'DÃ©sactiver' : 'Activer'}
                     >
                       {wf.status === 'active' ? <Pause size={14} /> : <Play size={14} />}
                     </button>
@@ -178,3 +178,4 @@ export default function WorkflowsPage() {
     </div>
   );
 }
+
